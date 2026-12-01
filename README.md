@@ -7,7 +7,7 @@ Paket ini memindahkan jalur kontrol utama dari Blynk Cloud ke STB Armbian melalu
 - `firmware/esp32/esp32_gateway/esp32_gateway.ino` — firmware ESP32 hasil migrasi MQTT, UART Mega, dan upload kamera ke STB melalui LAN.
 - `firmware/esp32/esp32_gateway/secrets.h.example` — contoh konfigurasi Wi-Fi, MQTT, IP STB, dan kunci kamera. Salin sebagai `secrets.h` dan isi sendiri.
 - `firmware/mega/arduino_mega/arduino_mega.ino` — firmware Mega dengan kalibrasi tangki kosong 45 cm dan penuh 20 cm.
-- `server/` — API lokal, MQTT client, pemantau tangki, akses RFID, dan alert.
+- `server/` — API lokal, MQTT client, Afna AI agent hybrid, pemantau tangki, akses RFID, dan alert.
 - `public/` — dashboard web lama yang dipertahankan dan diarahkan ke API lokal.
 - `mosquitto.conf.example`, `mosquitto.acl.example` — contoh konfigurasi broker MQTT.
 - `data/` — lokasi database SQLite `smarthome.sqlite` yang dibuat otomatis.
@@ -19,7 +19,7 @@ Paket ini memindahkan jalur kontrol utama dari Blynk Cloud ke STB Armbian melalu
 3. Kode ini sudah diperiksa sintaks JavaScript-nya, tetapi belum dapat diuji langsung pada STB/perangkat fisik. Kompilasi firmware kamera juga belum bisa dinyatakan berhasil tanpa dua header kamera yang hilang dan board/versi library yang sama dengan perangkat kamu.
 4. Jalur TX Arduino Mega (5V) ke RX ESP32 (3.3V) wajib memakai pembagi tegangan/level shifter. Jangan hubungkan 5V langsung ke GPIO ESP32.
 5. Pengaman pompa tetap berada di Mega. Jangan menonaktifkan pengaman lokal. Uji pompa pertama kali tanpa air/relay aktif dan awasi langsung.
-6. AI cloud dan Telegram tidak diaktifkan dalam paket mode mandiri ini. AI cloud memerlukan layanan eksternal; Telegram memerlukan internet. Kontrol dasar, dashboard lokal, sensor, kamera, dan database tidak bergantung pada layanan tersebut.
+6. Afna AI hybrid memakai API Groq atau OpenAI. Percakapan memerlukan internet dan API key, tetapi kontrol perangkat dijalankan oleh server STB melalui MQTT lokal. Jika internet/API mati, dashboard dan kontrol manual lokal tetap tersedia; fitur percakapan Afna tidak tersedia sementara. Telegram tidak diaktifkan.
 
 ## 1. Persiapan STB Armbian
 
@@ -77,6 +77,20 @@ nano .env
 ```
 
 Isi `LOCAL_ADMIN_PASSWORD`, `LOCAL_SESSION_SECRET`, `CAM_KEY`, dan `MQTT_PASSWORD`. `MQTT_PASSWORD` harus sama dengan password user `iot_server` yang dibuat dengan `mosquitto_passwd`.
+
+Konfigurasi Afna AI hybrid pada bagian akhir `.env`:
+
+```env
+AI_PROVIDER=groq
+GROQ_API_KEY=isi_api_key_groq
+GROQ_MODEL=openai/gpt-oss-20b
+OPENAI_API_KEY=
+OPENAI_MODEL=gpt-4.1-mini
+```
+
+Secara default Afna memakai Groq. Untuk memakai OpenAI, ubah `AI_PROVIDER=openai` dan isi `OPENAI_API_KEY`. API key hanya disimpan di `.env` pada STB; jangan masukkan ke JavaScript browser, HTML, firmware ESP32, atau unggah ke Git. Endpoint `/api/agent` mewajibkan login dashboard. Afna memakai function calling untuk menjalankan fungsi lokal, bukan mengirim perintah langsung dari model ke perangkat. Membuka pintu/gerbang dan mengaktifkan kembali RFID wajib konfirmasi.
+
+`GROQ_MODEL` dan `OPENAI_MODEL` dapat disesuaikan dengan model yang aktif pada akun provider. Default Groq menggunakan `openai/gpt-oss-20b`; default OpenAI menggunakan `gpt-4.1-mini`.
 
 Buat secret acak, misalnya dengan:
 
@@ -168,5 +182,7 @@ Jangan mengaktifkan pompa atau membuka kunci pintu saat pengujian pertama.
 10. Matikan internet tetapi biarkan router LAN menyala. Dashboard LAN dan kontrol MQTT lokal harus tetap bekerja.
 
 ## Catatan penting
+
+- Jika API key Groq yang pernah berada di arsip proyek lama masih aktif, cabut/revoke key tersebut di dashboard Groq lalu buat key baru. Jangan gunakan ulang key yang pernah terunggah.
 
 IP Tailscale STB yang diketahui: `100.67.121.63`. Namun alamat ini tidak dipakai oleh ESP32 untuk MQTT jika ESP32 berada pada Wi-Fi rumah yang sama. Gunakan alamat LAN STB. Sebelum konfigurasi final firmware, pastikan IP LAN STB diketahui dan stabil (DHCP reservation atau static IP).

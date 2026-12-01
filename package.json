@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "engines": { "node": ">=22.5.0" },
-  "scripts": { "start": "node server/server.js", "check": "node --check server/server.js && node --check server/mqtt.js && node --check server/tank-routes.js && node --check server/acces-routes.js && node --check server/tools.js" },
+  "scripts": { "start": "node server/server.js", "check": "node --check server/server.js && node --check server/mqtt.js && node --check server/tank-routes.js && node --check server/acces-routes.js && node --check server/tools.js && node --check server/agent.js" },
   "dependencies": {
     "cors": "^2.8.6",
     "dotenv": "^16.4.7",

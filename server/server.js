@@ -10,6 +10,7 @@ import tankRoutes from './tank-routes.js';
 import accessRoutes from './acces-routes.js';
 import alertsRoutes from './alerts.js';
 import { startTankMonitor } from './tank-monitor.js';
+import { runAgent } from './agent.js';
 
 const app=express();
 const here=path.dirname(fileURLToPath(import.meta.url));
@@ -28,7 +29,17 @@ app.get('/api/health',(_req,res)=>res.json({success:true,mqtt:isMqttConnected(),
 async function requireLocalAuth(req,res,next){const user=await getUserFromRequest(req);if(!user)return res.status(401).json({success:false,message:'Silakan login lokal.'});req.user=user;next();}
 app.get('/api/session',async(req,res)=>{const user=await getUserFromRequest(req);res.json({success:Boolean(user),user:user||null});});
 
-app.post('/api/agent',(_req,res)=>res.status(503).json({success:false,error:'AI cloud dinonaktifkan pada mode mandiri. Kontrol perangkat lokal tetap tersedia.'}));
+app.post('/api/agent',requireLocalAuth,async(req,res)=>{
+  try {
+    const {message,history=[],source='text'}=req.body||{};
+    if(typeof message!=='string'||!message.trim()) return res.status(400).json({success:false,error:'Pesan tidak boleh kosong.'});
+    const reply=await runAgent(message,history,{userKey:`web:${req.user.id}`,canControlAccess:true,source:source==='voice'?'voice':'text'});
+    return res.json({success:true,reply});
+  } catch(e) {
+    console.error('[AFNA]',e.message);
+    return res.status(502).json({success:false,error:e.message||'Afna gagal menghubungi layanan AI.'});
+  }
+});
 app.post('/api/device',requireLocalAuth,async(req,res)=>{
   try {
     const {type}=req.body||{}; let result;
