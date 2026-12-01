@@ -1,0 +1,25 @@
+# Server STB: membaca status dan mengirim perintah
+user iot_server
+topic read device/esp32/status
+topic read home/status/#
+topic read tank/status
+topic read access/status/#
+topic read access/event
+topic read security/status/#
+topic write home/command/#
+topic write tank/command/#
+topic write access/command/#
+topic write security/command/#
+
+# ESP32: menerima perintah dan mengirim status
+user iot_esp32
+topic read home/command/#
+topic read tank/command/#
+topic read access/command/#
+topic read security/command/#
+topic write device/esp32/status
+topic write home/status/#
+topic write tank/status
+topic write access/status/#
+topic write access/event
+topic write security/status/#

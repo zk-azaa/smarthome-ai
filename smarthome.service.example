@@ -1,0 +1,15 @@
+[Unit]
+Description=Smart Home Local Node.js Server
+After=network-online.target mosquitto.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/DATA/AppData/SmartHome-Local
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/npm start
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

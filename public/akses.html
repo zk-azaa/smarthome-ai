@@ -1,0 +1,109 @@
+<!doctype html>
+<script>
+if (!localStorage.getItem("access_token")) {
+  location.href = "/login.html";
+}
+</script>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🔐 Akses Rumah | Smart Home</title>
+    <link rel="stylesheet" href="css/feature.css" />
+  </head>
+  <body>
+    <main class="feature-shell">
+      <header class="topbar">
+        <div class="brand">
+          ⌂ Smart Home<small>Control · Monitor · Automate</small>
+        </div>
+        <div class="top-actions">
+          <span class="pill">● Dashboard</span
+          ><a class="backlink" href="index.html">← Halaman Utama</a>
+        </div>
+      </header>
+      <div class="page-title">
+        <div>
+          <h1>🔐 Akses Rumah</h1>
+          <p>Kelola kunci gerbang dan pintu serta status akses RFID.</p>
+        </div>
+        <span class="pill" id="accessPill">Menghubungkan…</span>
+      </div>
+      <section class="panel">
+        <div class="row">
+          <div>
+            <h2>Kontrol Pintu & Gerbang</h2>
+            <p class="muted">Status mengikuti kondisi perangkat (ESP dan Arduino Mega).</p>
+          </div>
+          <span class="status" id="deviceStatus">● Menghubungkan…</span>
+        </div>
+        <div class="access-grid" id="accessGrid" style="margin-top: 16px">
+          <div class="access-card" data-door="Gerbang Depan" data-door-id="gerbang_depan">
+            <div style="font-size: 26px">🚧</div>
+            <h3>Gerbang Depan</h3>
+            <p class="lockstate">TERKUNCI</p>
+            <button class="btn primary lock-btn">UNLOCK</button>
+          </div>
+          <div class="access-card" data-door="Pintu Utama" data-door-id="pintu_utama">
+            <div style="font-size: 26px">🚪</div>
+            <h3>Pintu Utama</h3>
+            <p class="lockstate">TERKUNCI</p>
+            <button class="btn primary lock-btn">UNLOCK</button>
+          </div>
+          <div class="access-card" data-door="Pintu Kamar" data-door-id="pintu_kamar">
+            <div style="font-size: 26px">🚪</div>
+            <h3>Pintu Kamar</h3>
+            <p class="lockstate">TERKUNCI</p>
+            <button class="btn primary lock-btn">UNLOCK</button>
+          </div>
+          <div class="access-card" data-door="Pintu Belakang" data-door-id="pintu_belakang">
+            <div style="font-size: 26px">🚪</div>
+            <h3>Pintu Belakang</h3>
+            <p class="lockstate">TERKUNCI</p>
+            <button class="btn primary lock-btn">UNLOCK</button>
+          </div>
+        </div>
+      </section>
+      <section class="grid" style="margin-top: 16px">
+        <article class="panel">
+          <div class="row">
+            <div>
+              <h2>Mode Kunci RFID</h2>
+              <p class="muted">Atur apakah kartu RFID boleh membuka akses.</p>
+            </div>
+            <button
+              class="switch"
+              id="rfidLockMode"
+              role="switch"
+              aria-checked="true"
+            ></button>
+          </div>
+          <p id="rfidModeText" class="status" style="margin-top: 14px">
+            Memuat status RFID…
+          </p>
+        </article>
+        <article class="panel">
+          <h2>Riwayat Akses</h2>
+          <p class="muted" id="accessLog" style="white-space: pre-line">Belum ada aktivitas.</p>
+          <div class="formrow">
+            <button class="btn" id="rfidTest">Segarkan status</button
+            ><button class="btn danger" id="lockAll">LOCK SEMUA</button>
+          </div>
+        </article>
+      </section>
+      <p class="note" style="margin-top: 16px">
+        Penting: Pintu Utama memakai relay dan Gerbang Depan memakai servo.
+        Pintu Kamar dan Pintu Belakang masih berupa LED simulasi. Kartu RFID
+        hanya diproses saat Mode Kunci RFID dimatikan. Pastikan selalu ada
+        mekanisme keluar darurat secara manual dan jangan mengunci jalur
+        evakuasi.
+      </p>
+      <p class="muted" style="text-align: center; margin: 24px 0 5px">
+        Smart Home Dashboard · Halaman fitur terpisah
+      </p>
+    </main>
+    <script src="js/config.js"></script>
+    <script src="js/features.js"></script>
+    <script src="js/ai-chat.js"></script>
+  </body>
+</html>

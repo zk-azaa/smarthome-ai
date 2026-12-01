@@ -1,0 +1,6 @@
+Sketch sumber memanggil dua header berikut, tetapi keduanya tidak ada pada arduino.zip yang diterima:
+- Config.h
+- JPEGEncoderWrapper.h
+
+Pulihkan kedua file asli dari folder/library kamera OV7670 milik proyek sebelumnya dan letakkan di folder sketch ini.
+Jangan membuat file kosong sebagai pengganti karena fungsi capture JPEG dan buffer kamera bergantung pada implementasi aslinya.

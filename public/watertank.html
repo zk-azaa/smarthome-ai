@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>💧 Water Tank | Smart Home</title>
+    <link rel="stylesheet" href="css/feature.css" />
+  </head>
+  <body>
+    <main class="feature-shell">
+      <header class="topbar">
+        <div class="brand">
+          ⌂ Smart Home<small>Control · Monitor · Automate</small>
+        </div>
+        <div class="top-actions">
+          <span class="pill">● Dashboard</span
+          ><a class="backlink" href="index.html">← Halaman Utama</a>
+        </div>
+      </header>
+      <div class="page-title">
+        <div>
+          <h1>💧 Water Tank</h1>
+          <p>Pantau kapasitas air dan kendalikan pompa pengisian.</p>
+        </div>
+        <span class="pill">Mode dashboard</span>
+      </div>
+      <section class="grid">
+        <article class="panel">
+          <h2>Monitoring Tangki</h2>
+          <p class="muted" id="tankConn">Menghubungkan...</p>
+          <div class="tank-ring" id="tankRing">
+            <div>
+              <strong id="tankPercent">--</strong
+              ><small id="tankLiters">Menghubungkan...</small>
+            </div>
+          </div>
+          <input
+            style="width: 100%"
+            type="range"
+            min="0"
+            max="100"
+            value="0"
+            id="tankLevel"
+          />
+          <div class="row">
+            <span class="muted">Kosong</span
+            ><b id="tankStatus" class="status">--</b
+            ><span class="muted">Penuh</span>
+          </div>
+        </article>
+        <article class="panel stack">
+          <h2>Kontrol Pompa</h2>
+          <div class="row">
+            <div>
+              <b>Pompa air</b>
+              <p class="muted" id="pumpStatus">--</p>
+            </div>
+            <div class="row">
+              <button class="btn primary" id="pumpOn">ON</button
+              ><button class="btn" id="pumpOff">OFF</button>
+            </div>
+          </div>
+          <hr style="border-color: #29415f" />
+          <div class="row">
+            <div>
+              <b>Otomatisasi</b>
+              <p class="muted">
+                Pompa diatur oleh Arduino Mega berdasarkan level air.
+              </p>
+            </div>
+            <button
+              class="switch"
+              id="tankAuto"
+              role="switch"
+              aria-checked="false"
+            ></button>
+          </div>
+          <label
+            >Batas nyala pompa (%)
+            <input
+              id="tankLow"
+              type="number"
+              min="5"
+              max="85"
+              step="1"
+              value="20" /></label
+          ><label
+            >Batas mati pompa (%)
+            <input id="tankHigh" type="number" min="15" max="95" step="1" value="90"
+          /></label>
+          <button class="btn primary" id="tankSave">Simpan batas</button>
+          <p class="muted" id="tankAutoStatus">Menghubungkan...</p>
+        </article>
+      </section>
+      <p class="note" style="margin-top: 16px">
+        Level, status pompa, dan batas otomatis dibaca dari perangkat asli
+        (sensor ultrasonik → Arduino Mega → ESP32 → MQTT lokal STB). Batas otomatis
+        disimpan di Arduino Mega dan hanya dianggap berhasil setelah perangkat
+        mengonfirmasinya. Pompa selalu berhenti sendiri di level 98% atau
+        setelah 10 menit menyala terus, apa pun pengaturannya.
+      </p>
+      <p class="muted" style="text-align: center; margin: 24px 0 5px">
+        Smart Home Dashboard · Halaman fitur terpisah
+      </p>
+    </main>
+    <script src="js/config.js"></script>
+    <script src="js/features.js"></script>
+    <script src="js/tank.js"></script>
+    <script src="js/ai-chat.js"></script>
+  </body>
+</html>
